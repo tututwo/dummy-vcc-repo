@@ -3,7 +3,7 @@ name: Trigger Repo B Workflow
 on:
   push:
     paths:
-      - "packages/*/README.md"
+      - "packages/*/README.md"  # Verify this path matches your actual structure
 
 jobs:
   dispatch:
@@ -13,6 +13,6 @@ jobs:
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.REPO_B_PAT }}
-          repository: gordontu/dummy-playground-repo
+          repository: tututwo/dummy-playground-repo  # FIXED: Correct username
           event-type: run-script
           client-payload: '{"source":"repo-a","sha":"${{ github.sha }}"}'
